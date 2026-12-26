@@ -1,3 +1,15 @@
+# مسار الجامعي · Masar Campus 🎓
+
+منصة تعليمية جامعية مثل Moodle: حسابات رسمية يصدرها الأدمن للطلاب والدكاترة، مقررات وشُعب وتسجيل، واجبات وتصحيح، اختبارات وبنك أسئلة، حضور وتقارير، إشعارات ورسائل، وملفات محاضرات خاصة بروابط موقّعة.
+
+A university learning platform (LMS): official admin-issued accounts, courses and sections, assignments and grading, quizzes and a question bank, attendance and reports, notifications and messaging, and private lecture files via signed URLs.
+
+- 🌐 **الموقع الحي · Live:** https://masar-campus.vercel.app
+- 👨‍💻 **المطوّر · Developer:** [أحمد النجار · Ahmad Al-Najjar](https://github.com/ahmadalnjjar795)
+- 🛠️ **التقنيات · Stack:** JavaScript · Node.js · Neon Postgres · Vercel Blob · Vercel
+
+---
+
 # مسار الجامعي · المرحلة 12: النشر على Vercel (v19)
 
 تحويل المنصة للعمل على Vercel دون خادم دائم: دالة واحدة
