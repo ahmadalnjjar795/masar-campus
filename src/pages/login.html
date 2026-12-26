@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1a4fd6">
+<title>تسجيل الدخول — مسار الجامعي | Masar Campus</title>
+<link rel="icon" href="/icon-192.png">
+<link rel="stylesheet" href="/auth.css">
+<script src="/auth.js"></script>
+</head>
+<body>
+<div class="auth-shell">
+  <section class="auth-hero">
+    <div>
+      <div class="logo">
+        <div class="logo-mark" aria-hidden="true">م</div>
+        <div>
+          <div class="logo-name" data-i18n="brand">مسار الجامعي</div>
+          <div class="logo-sub" data-i18n="brandSub">بوابة التعلم الجامعية</div>
+        </div>
+      </div>
+      <h1 data-i18n="heroTitle">حسابك الجامعي الرسمي في مكان واحد</h1>
+      <p data-i18n="heroText">المقررات والدروس والاختبارات والدرجات والجدول الدراسي، بحساب رسمي تصدره إدارة الجامعة للطلاب والدكاترة.</p>
+      <ul class="hero-features">
+        <li data-i18n="f1">مقررات ودروس منظمة لكل شعبة</li>
+        <li data-i18n="f2">تسليم الواجبات والاختبارات الإلكترونية</li>
+        <li data-i18n="f3">درجات وجدول وإعلانات محدثة</li>
+      </ul>
+    </div>
+    <p class="logo-sub">Masar Campus</p>
+  </section>
+  <main class="auth-main">
+    <div class="auth-card">
+      <div class="top-actions" style="justify-content:flex-end">
+        <button type="button" class="icon-btn" id="theme-toggle" data-i18n-aria="theme" aria-label="الوضع الداكن/الفاتح">◐</button>
+        <button type="button" class="icon-btn" id="lang-toggle">EN</button>
+      </div>
+      <h2 data-i18n="loginTitle">تسجيل الدخول</h2>
+      <p class="lede" data-i18n="loginLede">أدخل اسم المستخدم وكلمة المرور اللذين سلّمتهما لك إدارة الجامعة.</p>
+      <div id="setup-alert" class="alert alert-warn" hidden></div>
+      <a id="create-admin-btn" class="btn btn-primary" href="/setup" hidden style="display:block;text-align:center;margin-bottom:1rem">إنشاء حساب الأدمن وكلمة المرور</a>
+      <div id="login-alert" class="alert alert-error" role="alert" hidden></div>
+      <form id="login-form" novalidate>
+        <div class="field">
+          <label for="username" data-i18n="username">اسم المستخدم</label>
+          <input id="username" name="username" autocomplete="username" dir="ltr" required maxlength="32">
+        </div>
+        <div class="field">
+          <label for="password" data-i18n="password">كلمة المرور</label>
+          <div class="password-wrap">
+            <input id="password" name="password" type="password" autocomplete="current-password" required maxlength="128">
+            <button type="button" class="password-toggle">إظهار</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" id="login-btn" data-i18n="loginBtn">دخول إلى البوابة</button>
+      </form>
+      <p class="auth-foot" data-i18n="noRegister">لا يوجد تسجيل ذاتي. تُصدر الحسابات من إدارة الجامعة فقط.</p>
+    </div>
+  </main>
+</div>
+<script>
+(function () {
+  const {api, t, showAlert} = window.MasarAuth;
+  async function checkSetup() {
+    try {
+      const status = await api('/api/auth/status');
+      if (!status.hasUsers) { showAlert('setup-alert', t('setupNeeded'), 'warn'); document.getElementById('create-admin-btn').hidden = false; }
+      else document.getElementById('setup-alert').hidden = true;
+    } catch { /* login attempt will surface errors */ }
+  }
+  document.addEventListener('masar:lang', checkSetup);
+  checkSetup();
+  document.getElementById('login-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const btn = document.getElementById('login-btn');
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+    showAlert('login-alert', '');
+    btn.disabled = true; btn.textContent = t('loggingIn');
+    try {
+      const result = await api('/api/auth/login', {username, password});
+      location.href = result.redirect || '/';
+    } catch (err) {
+      showAlert('login-alert', err.message);
+      btn.disabled = false; btn.textContent = t('loginBtn');
+      document.getElementById('password').select();
+    }
+  });
+})();
+</script>
+</body>
+</html>

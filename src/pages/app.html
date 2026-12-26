@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1a4fd6">
+<title>مقرراتي — مسار الجامعي | Masar Campus</title>
+<link rel="icon" href="/icon-192.png">
+<link rel="stylesheet" href="/auth.css">
+<link rel="stylesheet" href="/app.css">
+<link rel="stylesheet" href="/notify.css">
+<script src="/auth.js"></script>
+</head>
+<body>
+<div class="admin-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">
+      <div class="logo-mark" aria-hidden="true">م</div>
+      <div>
+        <div class="logo-name">مسار الجامعي</div>
+        <div class="logo-sub" id="side-role">منصة التعلم</div>
+      </div>
+    </div>
+    <nav class="side-nav" aria-label="أقسام المنصة">
+      <a href="#/" data-nav="dashboard">🏠 لوحتي</a>
+      <a href="#/courses" data-nav="courses">📚 مقرراتي</a>
+      <a href="#/timetable" data-nav="timetable">🗓️ جدولي</a>
+      <a href="#/progress" data-nav="progress" id="nav-progress" hidden>📈 تقدّمي</a>
+      <a href="#/notifications" data-nav="notifications">🔔 الإشعارات<span class="nav-badge" id="nav-notifications-badge" hidden></span></a>
+      <a href="#/messages" data-nav="messages">💬 الرسائل<span class="nav-badge" id="nav-messages-badge" hidden></span></a>
+      <a href="#/settings" data-nav="settings">⚙️ إعدادات الإشعارات</a>
+      <a href="#/new-course" data-nav="new-course" id="nav-new-course" hidden>➕ إنشاء مقرر</a>
+      <a href="/admin" id="nav-admin" hidden>🛠️ لوحة تحكم الأدمن</a>
+      <a href="/">🧪 البوابة التدريبية <span class="badge badge-temp">تجريبي</span></a>
+      <a href="/change-password">🔑 تغيير كلمة مروري</a>
+    </nav>
+    <div class="side-user">
+      <div id="me-name" style="font-weight:700">…</div>
+      <div id="me-meta" class="logo-sub">…</div>
+      <button type="button" class="btn btn-ghost" id="logout-btn" style="width:100%;margin-top:.7rem">تسجيل الخروج</button>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <div style="display:flex;gap:.7rem;align-items:center">
+        <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-label="القائمة" aria-expanded="false">☰</button>
+        <h1 id="page-title">لوحتي</h1>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="الوضع الداكن/الفاتح">◐</button>
+      </div>
+    </div>
+    <div id="app-alert" class="alert alert-error" role="alert" hidden></div>
+    <div id="view" aria-live="polite"><div class="empty">جارٍ التحميل…</div></div>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="/notify.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>

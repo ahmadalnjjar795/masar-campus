@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1a4fd6">
+<title>لوحة التحكم — مسار الجامعي | Masar Campus</title>
+<link rel="icon" href="/icon-192.png">
+<link rel="stylesheet" href="/auth.css">
+<link rel="stylesheet" href="/notify.css">
+<script src="/auth.js"></script>
+</head>
+<body>
+<div class="admin-shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="logo">
+      <div class="logo-mark" aria-hidden="true">م</div>
+      <div>
+        <div class="logo-name">مسار الجامعي</div>
+        <div class="logo-sub" id="shell-subtitle">لوحة التحكم</div>
+      </div>
+    </div>
+    <nav class="side-nav" aria-label="أقسام لوحة التحكم">
+      <a href="#dashboard" data-section="dashboard" aria-current="page">🏠 الرئيسية</a>
+      <a href="#users" data-section="users">👥 المستخدمون</a>
+      <a href="#create" data-section="create">➕ إنشاء حساب</a>
+      <a href="#import" data-section="import">📥 استيراد حسابات جماعي</a>
+      <a href="#departments" data-section="departments">🏛️ الأقسام</a>
+      <a href="#roles" data-section="roles">🛡️ الأدوار والصلاحيات</a>
+      <a href="#audit" data-section="audit">🧾 سجل النشاط</a>
+      <a href="#broadcast" data-section="broadcast">📢 إعلان الإدارة</a>
+      <a href="#analytics" data-section="analytics">📊 التقارير والإحصائيات</a>
+      <a href="#reports" data-section="reports">🚩 بلاغات الرسائل</a>
+      <a href="/app#/notifications">🔔 الإشعارات</a>
+      <a href="/app#/messages">💬 الرسائل</a>
+      <a href="/app">📚 المقررات</a>
+      <a href="/app#/timetable">🗓️ الجدول العام</a>
+      <a href="/app#/new-course">➕ إنشاء مقرر</a>
+      <a href="/">🧪 البوابة التدريبية <span class="badge badge-temp">تجريبي</span></a>
+      <a href="/change-password">🔑 تغيير كلمة مروري</a>
+    </nav>
+    <div class="side-user">
+      <div id="me-name" style="font-weight:700">…</div>
+      <div id="me-meta" class="logo-sub">…</div>
+      <button type="button" class="btn btn-ghost" id="logout-btn" style="width:100%;margin-top:.7rem">تسجيل الخروج</button>
+    </div>
+  </aside>
+
+  <main class="admin-main">
+    <div class="admin-topbar">
+      <div style="display:flex;gap:.7rem;align-items:center">
+        <button type="button" class="icon-btn menu-btn" id="menu-btn" aria-label="القائمة" aria-expanded="false">☰</button>
+        <h1 id="page-title">الرئيسية</h1>
+      </div>
+      <div class="top-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="الوضع الداكن/الفاتح">◐</button>
+        <a class="btn btn-primary" href="#create">➕ حساب جديد</a>
+      </div>
+    </div>
+    <div id="admin-alert" class="alert alert-error" role="alert" hidden></div>
+
+    <section id="section-dashboard">
+      <div class="stat-grid" id="stat-grid" aria-label="إحصائيات الحسابات"></div>
+      <div class="panel">
+        <h2>💾 تخزين الملفات</h2>
+        <div id="storage-summary"><p class="logo-sub">جارٍ التحميل…</p></div>
+      </div>
+      <div class="panel">
+        <h2>أحدث نشاطات الإدارة</h2>
+        <ul class="audit-list" id="recent-audit"></ul>
+      </div>
+      <div class="panel">
+        <h2>إجراءات سريعة</h2>
+        <div class="row-actions">
+          <a class="btn btn-primary" href="#create">إنشاء حساب طالب/دكتور</a>
+          <a class="btn btn-ghost" href="#users">إدارة المستخدمين</a>
+          <a class="btn btn-ghost" href="#audit">سجل النشاط الكامل</a>
+          <a class="btn btn-ghost" href="/app">📚 إدارة المقررات</a>
+        </div>
+        <p class="logo-sub">تذكير: عند إنشاء حساب، سلّم اسم المستخدم وكلمة المرور المؤقتة لصاحبهما بطريقة آمنة، وسيُطلب منه تغيير كلمة المرور عند أول دخول.</p>
+      </div>
+    </section>
+
+    <section id="section-users" hidden>
+      <div class="panel">
+        <h2>المستخدمون</h2>
+        <div class="toolbar">
+          <div class="field">
+            <label for="search">بحث بالاسم أو اسم المستخدم</label>
+            <input id="search" type="search" placeholder="مثال: ahmad أو أحمد">
+          </div>
+          <div class="field" style="flex:0 1 11rem">
+            <label for="filter-role">الدور</label>
+            <select id="filter-role">
+              <option value="">الكل</option>
+              <option value="admin">أدمن</option>
+              <option value="registrar">شؤون الطلبة / المسجّل</option>
+              <option value="department_head">رئيس القسم</option>
+              <option value="teacher">دكتور/مدرّس</option>
+              <option value="assistant">مساعد مدرّس</option>
+              <option value="student">طالب</option>
+            </select>
+          </div>
+          <div class="field" style="flex:0 1 11rem">
+            <label for="filter-status">الحالة</label>
+            <select id="filter-status">
+              <option value="">الكل</option>
+              <option value="active">فعّال</option>
+              <option value="disabled">موقوف</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr>
+              <th>الاسم</th><th>اسم المستخدم</th><th>الدور</th><th>القسم</th><th>الحالة</th>
+              <th>آخر دخول</th><th>إجراءات</th>
+            </tr></thead>
+            <tbody id="users-body"></tbody>
+          </table>
+        </div>
+        <div class="empty" id="users-empty" hidden>لا توجد حسابات مطابقة. جرّب تغيير البحث أو الفلاتر، أو أنشئ حساباً جديداً.</div>
+      </div>
+    </section>
+
+    <section id="section-create" hidden>
+      <div class="panel">
+        <h2>إنشاء حساب رسمي</h2>
+        <p class="logo-sub">أنت من يحدد اسم المستخدم وكلمة المرور المؤقتة، أو اترك التوليد التلقائي. سيغيّر صاحب الحساب كلمة المرور عند أول دخول.</p>
+        <form id="create-form">
+          <div class="field">
+            <label for="c-name">الاسم الكامل</label>
+            <input id="c-name" required maxlength="80" placeholder="مثال: أحمد محمد">
+          </div>
+          <div class="field">
+            <label for="c-username">اسم المستخدم</label>
+            <input id="c-username" required maxlength="32" dir="ltr" placeholder="ahmad.mohammad">
+            <span class="hint">أحرف إنجليزية صغيرة وأرقام ونقطة وشرطة، من 3 إلى 32 حرفاً.</span>
+          </div>
+          <div class="field">
+            <label for="c-role">الدور</label>
+            <select id="c-role">
+              <option value="student">طالب</option>
+              <option value="teacher">دكتور/مدرّس</option>
+              <option value="assistant">مساعد مدرّس</option>
+              <option value="registrar">شؤون الطلبة / المسجّل</option>
+              <option value="department_head">رئيس القسم</option>
+              <option value="admin">أدمن</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="c-department">القسم (إلزامي لرئيس القسم، اختياري لغيره)</label>
+            <select id="c-department"><option value="">دون قسم</option></select>
+          </div>
+          <div class="field">
+            <label for="c-password">كلمة المرور المؤقتة (اختيارية)</label>
+            <div class="password-wrap">
+              <input id="c-password" type="password" maxlength="128" autocomplete="new-password" placeholder="اتركها فارغة للتوليد التلقائي">
+              <button type="button" class="password-toggle">إظهار</button>
+            </div>
+            <span class="hint">10 أحرف على الأقل إن كتبتها بنفسك.</span>
+          </div>
+          <div class="row-actions">
+            <button type="submit" class="btn btn-primary" id="create-btn">إنشاء الحساب</button>
+            <button type="button" class="btn btn-ghost" id="generate-btn">🎲 توليد كلمة مرور</button>
+          </div>
+        </form>
+        <div id="created-box" class="temp-secret" hidden></div>
+      </div>
+    </section>
+
+
+    <section id="section-import" hidden>
+      <div class="panel">
+        <h2>📥 استيراد حسابات جماعي</h2>
+        <p class="logo-sub">ارفع ملف CSV من Excel أو الصق الصفوف مباشرة. سترى معاينة كاملة
+        لكل صف قبل إنشاء أي حساب، ولن يُنفَّذ شيء دون تأكيدك. الحد الأقصى 1000 صف و2 ميغابايت.
+        الأعمدة: الاسم الكامل (إلزامي)، اسم المستخدم، الدور (طالب/دكتور/مساعد مدرّس/شؤون الطلبة/رئيس قسم/أدمن)، كلمة المرور المؤقتة، المقررات (رموز مفصولة بـ |)، الشعبة، القسم (رمز القسم). شؤون الطلبة تستورد الطلاب فقط.</p>
+        <div class="row-actions">
+          <a class="btn btn-ghost" href="/api/admin/users/import/template.csv">⬇️ تنزيل قالب CSV جاهز</a>
+          <a class="btn btn-ghost" href="/api/admin/users/export.csv">⬇️ تصدير قائمة المستخدمين</a>
+        </div>
+        <form id="import-form" style="margin-top:1rem">
+          <div class="field">
+            <label for="imp-file">ملف CSV</label>
+            <input id="imp-file" type="file" accept=".csv,.tsv,.txt,text/csv,text/plain">
+            <span class="hint">يدعم فواصل الفاصلة والفاصلة المنقوطة والتاب، وعناوين عربية أو إنجليزية.</span>
+          </div>
+          <div class="field">
+            <label for="imp-text">أو الصق الصفوف هنا (من Excel مباشرة)</label>
+            <textarea id="imp-text" rows="7" dir="auto" placeholder="الاسم الكامل&#9;اسم المستخدم&#9;الدور&#9;المقررات"
+              style="min-height:130px;padding:.6rem .85rem;border:1.5px solid var(--border);border-radius:.8rem;background:var(--surface);color:var(--ink);width:100%;font:inherit"></textarea>
+          </div>
+          <div class="toolbar">
+            <div class="field" style="flex:0 1 13rem">
+              <label for="imp-default-role">الدور الافتراضي عند غيابه</label>
+              <select id="imp-default-role">
+                <option value="student">طالب</option>
+                <option value="teacher">دكتور/مدرّس</option>
+                <option value="assistant">مساعد مدرّس</option>
+                <option value="registrar">شؤون الطلبة / المسجّل</option>
+                <option value="department_head">رئيس القسم</option>
+                <option value="admin">أدمن</option>
+              </select>
+            </div>
+            <div class="field" style="flex:0 1 13rem">
+              <label for="imp-prefix">بادئة اسم المستخدم المولّد</label>
+              <input id="imp-prefix" value="std2026" maxlength="20" dir="ltr">
+              <span class="hint">للصفوف بلا اسم مستخدم: std20261، std20262…</span>
+            </div>
+            <div class="field" style="flex:0 1 16rem">
+              <label for="imp-duplicates">عند وجود الحساب مسبقاً</label>
+              <select id="imp-duplicates">
+                <option value="skip">تخطّي الموجود (الافتراضي الآمن)</option>
+                <option value="update">تحديث الاسم والدور</option>
+                <option value="fail">إيقاف الاستيراد كاملاً عند أي مشكلة</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label><input type="checkbox" id="imp-auto-password" checked>
+              توليد كلمة مرور مؤقتة قوية للصفوف التي لا تحتوي كلمة مرور</label>
+            <label><input type="checkbox" id="imp-enroll" checked>
+              تسجيل الطلاب في المقررات المذكورة في عمود «المقررات»</label>
+            <label><input type="checkbox" id="imp-reset">
+              في وضع التحديث: إعادة تعيين كلمات مرور الحسابات الموجودة أيضاً</label>
+            <label><input type="checkbox" id="imp-confirm-admins">
+              أؤكد إنشاء/منح حسابات بدور <strong>أدمن</strong> إن وجدت في الملف</label>
+          </div>
+          <div class="row-actions">
+            <button type="submit" class="btn btn-primary" id="imp-preview-btn">معاينة قبل التنفيذ</button>
+          </div>
+        </form>
+        <div id="import-preview"></div>
+        <div id="import-result"></div>
+      </div>
+      <div class="panel">
+        <h2>سجل الاستيرادات السابقة</h2>
+        <ul class="audit-list" id="import-history"></ul>
+        <div class="empty" id="import-history-empty" hidden>لا استيرادات سابقة بعد.</div>
+      </div>
+    </section>
+
+    <section id="section-broadcast" hidden>
+      <div class="panel">
+        <h2>📢 إعلان الإدارة</h2>
+        <p class="logo-sub">يصل الإعلان كإشعار ورسالة خاصة إلى كل مستلم، ولا يرى المستلمون بعضهم بعضاً.
+        راجع عدد المستلمين قبل الإرسال.</p>
+        <form id="broadcast-form">
+          <div class="field">
+            <label for="bc-audience">الجمهور</label>
+            <select id="bc-audience">
+              <option value="all">كل المستخدمين الفعّالين</option>
+              <option value="role:student">كل الطلاب</option>
+              <option value="role:teacher">كل الدكاترة/المدرّسين</option>
+              <option value="role:assistant">كل مساعدي المدرّسين</option>
+              <option value="role:registrar">شؤون الطلبة</option>
+              <option value="role:department_head">رؤساء الأقسام</option>
+              <option value="department:teachers">دكاترة قسمي (لرئيس القسم)</option>
+              <option value="role:admin">الأدمن الآخرون</option>
+            </select>
+            <span class="hint">لإعلان مقرر بعينه اختر المقرر من القائمة بعد تحميلها.</span>
+          </div>
+          <div class="field">
+            <label for="bc-title">عنوان الإعلان</label>
+            <input id="bc-title" required maxlength="160" placeholder="مثال: عطلة رسمية يوم الخميس">
+          </div>
+          <div class="field">
+            <label for="bc-body">نص الإعلان</label>
+            <textarea id="bc-body" required maxlength="2000" rows="5"
+              style="min-height:120px;padding:.6rem .85rem;border:1.5px solid var(--border);border-radius:.8rem;background:var(--surface);color:var(--ink);width:100%;font:inherit"></textarea>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="btn btn-ghost" id="bc-preview">معاينة عدد المستلمين</button>
+            <button type="submit" class="btn btn-primary" id="bc-send">إرسال الإعلان</button>
+          </div>
+          <p class="logo-sub" id="bc-count" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="section-analytics" hidden>
+      <div class="print-head" id="analytics-print-head"></div>
+      <div class="panel no-print">
+        <h2>📊 التقارير والإحصائيات</h2>
+        <p class="logo-sub">مؤشرات أكاديمية وتشغيلية بتعريفات معلنة. النسب على البنود المصححة فقط،
+        والبيانات غير المكتملة تظهر صراحة ولا تُحسب صفراً. الطلاب المعرّضون للخطر يظهرون مع أسبابهم دائماً.</p>
+        <form id="analytics-filters">
+          <div class="toolbar">
+            <div class="field"><label for="an-term">الفصل الدراسي</label>
+              <select id="an-term"><option value="">كل الفصول</option></select></div>
+            <div class="field"><label for="an-course">المقرر</label>
+              <select id="an-course"><option value="">كل المقررات</option></select></div>
+            <div class="field"><label for="an-section">الشعبة</label>
+              <select id="an-section"><option value="">كل الشُعب</option></select></div>
+            <div class="field"><label for="an-status">حالة المقرر</label>
+              <select id="an-status">
+                <option value="">الكل</option><option value="active">فعّال</option>
+                <option value="archived">مؤرشف</option>
+              </select></div>
+            <div class="field"><label for="an-from">النشاط من</label>
+              <input id="an-from" type="date"></div>
+            <div class="field"><label for="an-to">النشاط إلى</label>
+              <input id="an-to" type="date"></div>
+          </div>
+          <div class="row-actions">
+            <button type="submit" class="btn btn-primary">تطبيق الفلاتر</button>
+            <button type="button" class="btn btn-ghost" id="an-reset">إعادة تعيين</button>
+            <button type="button" class="btn btn-ghost" id="an-print">🖨️ طباعة التقرير</button>
+          </div>
+        </form>
+        <form id="threshold-form" style="margin-top:1rem">
+          <div class="toolbar">
+            <div class="field" style="flex:0 1 14rem">
+              <label for="an-threshold">حد النجاح ٪</label>
+              <input id="an-threshold" type="number" min="0" max="100" step="0.5" required>
+              <span class="hint" id="an-threshold-source"></span>
+            </div>
+            <button type="submit" class="btn btn-ghost">حفظ حد النجاح</button>
+          </div>
+        </form>
+        <div class="row-actions" id="analytics-exports" style="margin-top:.8rem"></div>
+        <form id="attendance-policy-form" style="margin-top:1rem">
+          <div class="toolbar">
+            <div class="field" style="flex:0 1 14rem">
+              <label for="att-threshold">حد الغياب العام ٪</label>
+              <input id="att-threshold" type="number" min="1" max="100" step="0.5" required>
+              <span class="hint">تجاوزه يُظهر علم حرمان تنبيهياً فقط.</span>
+            </div>
+            <button type="submit" class="btn btn-ghost">حفظ حد الغياب</button>
+            <a class="btn btn-ghost" id="att-export" href="/api/admin/attendance/export.csv">⬇️ تقرير الحضور CSV</a>
+          </div>
+        </form>
+        <form id="holiday-cancel-form" style="margin-top:1rem">
+          <div class="toolbar">
+            <div class="field" style="flex:0 1 13rem">
+              <label for="hol-from">إلغاء محاضرات عطلة من</label>
+              <input id="hol-from" type="date" required></div>
+            <div class="field" style="flex:0 1 13rem">
+              <label for="hol-to">إلى</label>
+              <input id="hol-to" type="date" required></div>
+            <div class="field">
+              <label for="hol-reason">السبب</label>
+              <input id="hol-reason" maxlength="300" value="عطلة رسمية"></div>
+            <button type="submit" class="btn btn-ghost">إلغاء محاضرات الفترة</button>
+          </div>
+          <p class="hint">تُلغى كل لقاءات الشُّعب في الفترة (حتى 31 يوماً) ولا تدخل نسب الحضور.
+          الجلسات المرصودة مسبقاً تُتخطى وتظهر في التقرير دون مسح.</p>
+          <p class="logo-sub" id="hol-result" role="status"></p>
+        </form>
+        <form id="transcript-export-form" style="margin-top:1rem">
+          <div class="toolbar">
+            <div class="field"><label for="an-student">كشف علامات طالب (غير رسمي)</label>
+              <select id="an-student"><option value="">اختر طالباً…</option></select></div>
+            <button type="submit" class="btn btn-ghost">⬇️ تصدير الكشف CSV</button>
+          </div>
+        </form>
+      </div>
+      <div id="analytics-body"><div class="empty">جارٍ تحميل التقارير…</div></div>
+    </section>
+
+    <section id="section-reports" hidden>
+      <div class="panel">
+        <h2>🚩 بلاغات الرسائل</h2>
+        <p class="logo-sub">لحماية الخصوصية لا تستطيع الإدارة قراءة المحادثات الخاصة،
+        باستثناء المحادثة المُبلَّغ عنها فقط. يمكنك رفض البلاغ أو إيقاف حساب المُبلَّغ عنه من إدارة المستخدمين.</p>
+        <div id="reports-list"><div class="empty">جارٍ التحميل…</div></div>
+        <div id="report-detail"></div>
+      </div>
+    </section>
+
+    <section id="section-departments" hidden>
+      <div class="panel">
+        <h2>🏛️ الأقسام</h2>
+        <p class="logo-sub">القسم يحدّد نطاق رئيس القسم: يرى مقررات قسمه ودكاترته وطلابه وتقاريره فقط.
+        اربط المقرر بقسمه من صفحة تعديل المقرر، واربط الحساب بقسمه عند إنشائه أو تعديله.</p>
+        <form id="department-form">
+          <div class="toolbar">
+            <div class="field"><label for="d-name">اسم القسم</label>
+              <input id="d-name" required maxlength="120" placeholder="مثال: علوم الحاسوب"></div>
+            <div class="field" style="flex:0 1 12rem"><label for="d-code">رمز القسم</label>
+              <input id="d-code" required maxlength="20" dir="ltr" placeholder="CS"></div>
+            <button type="submit" class="btn btn-primary" id="d-save">إضافة قسم</button>
+            <button type="button" class="btn btn-ghost" id="d-cancel" hidden>إلغاء التعديل</button>
+          </div>
+        </form>
+        <div class="table-wrap"><table>
+          <thead><tr><th>القسم</th><th>الرمز</th><th>مقررات</th><th>دكاترة</th>
+          <th>رؤساء قسم</th><th>حسابات مرتبطة</th><th>إجراءات</th></tr></thead>
+          <tbody id="departments-body"></tbody>
+        </table></div>
+        <div class="empty" id="departments-empty" hidden>لا أقسام بعد. أنشئ أول قسم ثم اربط به المقررات وحساب رئيس القسم.</div>
+      </div>
+    </section>
+
+    <section id="section-roles" hidden>
+      <div class="panel">
+        <h2>🛡️ الأدوار والصلاحيات</h2>
+        <p class="logo-sub">أدوار جاهزة بصلاحيات ثابتة تُفرض في الخادم على كل إجراء، لا بإخفاء الأزرار فقط.
+        لا يوجد محرّر أدوار مخصصة في هذه المرحلة.</p>
+        <div id="roles-body"><div class="empty">جارٍ التحميل…</div></div>
+      </div>
+    </section>
+
+    <section id="section-audit" hidden>
+      <div class="panel">
+        <h2>سجل نشاط الإدارة</h2>
+        <ul class="audit-list" id="full-audit"></ul>
+        <div class="empty" id="audit-empty" hidden>لا نشاط مسجلاً بعد.</div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog id="edit-dialog">
+  <form method="dialog" id="edit-form">
+    <h2 style="margin-top:0">تعديل الحساب</h2>
+    <div class="field">
+      <label for="e-name">الاسم الكامل</label>
+      <input id="e-name" required maxlength="80">
+    </div>
+    <div class="field">
+      <label for="e-role">الدور</label>
+      <select id="e-role">
+        <option value="student">طالب</option>
+        <option value="teacher">دكتور/مدرّس</option>
+        <option value="assistant">مساعد مدرّس</option>
+        <option value="registrar">شؤون الطلبة / المسجّل</option>
+        <option value="department_head">رئيس القسم</option>
+        <option value="admin">أدمن</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="e-department">القسم</label>
+      <select id="e-department"><option value="">دون قسم</option></select>
+    </div>
+    <div class="row-actions">
+      <button type="submit" class="btn btn-primary" id="edit-save">حفظ</button>
+      <button type="button" class="btn btn-ghost" id="edit-cancel">إلغاء</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="/notify.js"></script>
+<script src="/admin.js"></script>
+</body>
+</html>

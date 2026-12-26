@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#1a4fd6">
+<title>إعداد الأدمن الأول — مسار الجامعي | Masar Campus</title>
+<link rel="icon" href="/icon-192.png">
+<link rel="stylesheet" href="/auth.css">
+<script src="/auth.js"></script>
+</head>
+<body>
+<div class="auth-shell">
+  <section class="auth-hero">
+    <div>
+      <div class="logo">
+        <div class="logo-mark" aria-hidden="true">م</div>
+        <div>
+          <div class="logo-name">مسار الجامعي</div>
+          <div class="logo-sub">بوابة التعلم الجامعية</div>
+        </div>
+      </div>
+      <h1>إنشاء حساب الأدمن الأول</h1>
+      <p>هذه الصفحة تعمل مرة واحدة فقط قبل إنشاء أي حساب. اختر اسم المستخدم وكلمة المرور بنفسك هنا، وبعد إنشاء الأدمن تُغلق الصفحة تلقائياً.</p>
+    </div>
+    <p class="logo-sub">Masar Campus</p>
+  </section>
+  <main class="auth-main">
+    <div class="auth-card">
+      <h2>حساب الأدمن الأول</h2>
+      <p class="lede">اختر اسم مستخدم وكلمة مرور قوية (10 أحرف على الأقل). لا توجد كلمة مرور افتراضية.</p>
+      <div id="setup-alert" class="alert alert-error" role="alert" hidden></div>
+      <form id="setup-form" novalidate>
+        <div class="field">
+          <label for="name">الاسم الكامل</label>
+          <input id="name" name="name" autocomplete="name" required maxlength="80">
+        </div>
+        <div class="field">
+          <label for="username">اسم المستخدم (أحرف إنجليزية صغيرة)</label>
+          <input id="username" name="username" autocomplete="username" dir="ltr" required maxlength="32">
+        </div>
+        <div class="field">
+          <label for="password">كلمة المرور</label>
+          <div class="password-wrap">
+            <input id="password" name="password" type="password" autocomplete="new-password" required maxlength="128">
+            <button type="button" class="password-toggle">إظهار</button>
+          </div>
+        </div>
+        <div class="field" id="setup-token-field" hidden>
+          <label for="setup-token">رمز الإعداد (MASAR_SETUP_TOKEN)</label>
+          <input id="setup-token" name="setupToken" type="password" autocomplete="off" dir="ltr" >
+        </div>
+        <button type="submit" class="btn btn-primary" id="setup-btn">إنشاء حساب الأدمن</button>
+      </form>
+      <p class="auth-foot">بعد الإنشاء سجّل الدخول، ومن لوحة التحكم اعمل حسابات الطلاب والدكاترة.</p>
+    </div>
+  </main>
+</div>
+<script>
+(function () {
+  const {api, showAlert} = window.MasarAuth;
+  api('/api/setup/status').then((s) => {
+    if (s.tokenRequired) document.getElementById('setup-token-field').hidden = false;
+  }).catch(() => {});
+  document.getElementById('setup-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const btn = document.getElementById('setup-btn');
+    showAlert('setup-alert', '');
+    btn.disabled = true; btn.textContent = 'جارٍ الإنشاء…';
+    try {
+      await api('/api/setup/admin', {
+        name: document.getElementById('name').value.trim(),
+        username: document.getElementById('username').value.trim(),
+        password: document.getElementById('password').value,
+        setupToken: document.getElementById('setup-token').value,
+      });
+      location.href = '/login';
+    } catch (err) {
+      showAlert('setup-alert', err.message);
+      btn.disabled = false; btn.textContent = 'إنشاء حساب الأدمن';
+    }
+  });
+})();
+</script>
+</body>
+</html>

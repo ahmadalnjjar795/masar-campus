@@ -1,0 +1,7 @@
+data/
+practice-data/
+node_modules/
+.env
+backups/
+*.tar.gz
+.vercel/

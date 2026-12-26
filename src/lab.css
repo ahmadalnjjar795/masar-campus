@@ -1,0 +1,238 @@
+/* Additions inherit the existing Masar surfaces, radius and type. */
+.m5-lab{--m5-reading:#405476;--m5-highlight:#103669;min-inline-size:0}
+.m5-hero{padding:clamp(1rem,3vw,2rem);background:linear-gradient(120deg,var(--primary-soft),var(--surface) 75%);border-inline-start:4px solid var(--primary)}
+.m5-kicker{font-size:.78rem;color:var(--m5-highlight);font-weight:700}.m5-hero h2{font-size:clamp(1.45rem,3.4vw,2rem);font-weight:700;color:var(--ink);margin:.15rem 0 .45rem}
+.m5-description{color:var(--m5-reading);max-inline-size:76ch;line-height:1.6;margin-block:.45rem .75rem}.m5-lab h3{font-weight:700;margin-block:.85rem .3rem}
+.m5-nav,.m5-actions{display:flex;flex-wrap:wrap;gap:.4rem;margin-block:.6rem}.m5-nav a{display:inline-flex;align-items:center;min-block-size:44px;border:1px solid var(--border);border-radius:.8rem;padding:.4rem .75rem;background:var(--surface);color:var(--m5-highlight);font-size:.9rem;font-weight:600;line-height:1.35}.m5-nav a[aria-current=page],.m5-lab [aria-pressed=true]{background:var(--primary-soft);color:var(--m5-highlight);box-shadow:inset 0 0 0 1px var(--primary)}
+.m5-lab :is(button,a,summary,input,select,textarea):focus-visible{outline:2px solid var(--primary);outline-offset:2px}.m5-lab :is(button,a:not(.sr-only),summary){min-block-size:44px;max-inline-size:100%;white-space:normal;text-align:start;overflow-wrap:anywhere}.m5-lab :is(.btn-primary,.btn-ghost){text-decoration:none}.m5-lab button:disabled{cursor:not-allowed;opacity:.66}
+.m5-form,.m5-list{margin-block:.7rem}.m5-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));align-items:end;gap:.6rem}.m5-field{display:flex;flex-direction:column;gap:.25rem;min-inline-size:0;max-inline-size:100%;font-size:.92rem;font-weight:600;margin-block:.35rem}.m5-field :is(input,select,textarea){box-sizing:border-box;min-block-size:44px;inline-size:100%;max-inline-size:100%;border:1px solid #8293b1;border-radius:.65rem;padding:.55rem .65rem;background:var(--surface);color:var(--ink);font:inherit;font-weight:400}.m5-field textarea{resize:vertical}
+.m5-list{display:grid;gap:.5rem;padding:0;list-style:none}.m5-list>li{border:1px solid var(--border);border-radius:.8rem;padding:.65rem .8rem;overflow-wrap:anywhere}.m5-list p,.m5-result p{margin-block:.28rem}.m5-tag{font-size:.8rem;color:var(--m5-highlight);background:var(--primary-soft);margin-block:.15rem;max-inline-size:100%}.m5-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));gap:.55rem;margin-block:.6rem}.m5-metrics div{padding:.6rem .8rem;background:var(--primary-soft);border-radius:.8rem;min-inline-size:0}.m5-metrics dt{color:var(--m5-reading);font-size:.84rem}.m5-metrics dd{margin:0;color:var(--ink);font-weight:700;overflow-wrap:anywhere}.m5-result,.m5-status:not(.sr-only){background:var(--primary-soft);border-radius:.7rem;padding:.6rem .8rem;margin-block:.55rem;overflow-wrap:anywhere}.m5-status.m5-error{background:#fff0eb;color:#8a2620}
+.m5-question{border:1px solid var(--border);border-radius:.8rem;padding:.4rem .7rem;margin-block:.6rem;min-inline-size:0}.m5-question legend{font-weight:600;padding-inline:.3rem}.m5-radio{display:flex;align-items:center;gap:.5rem;min-block-size:44px}.m5-radio input{accent-color:var(--primary);flex:0 0 auto;width:1.1rem;height:1.1rem}.m5-lab blockquote{margin:.5rem 0;border-inline-start:3px solid var(--primary);padding-inline-start:.65rem}
+@media(max-width:620px){.m5-metrics{grid-template-columns:minmax(0,1fr)}.m5-hero{padding:1rem}.m5-form{grid-template-columns:minmax(0,1fr)}}
+html[data-masar-text='112']{font-size:112%}html[data-masar-text='125']{font-size:125%}
+html[data-masar-theme=dark]{color-scheme:dark;--canvas:#101827;--surface:#182741;--border:#526489;--ink:#eff4ff;--ink-soft:#e1e9f8;--muted:#c2d1eb;--line-soft:#2c4165;--primary:#a8c5ff;--primary-deep:#c6daff;--primary-soft:#263c60;--accent:#8ce0d1}
+[data-masar-theme=dark] .m5-lab{--m5-reading:#d0dcf4;--m5-highlight:#e3edff}
+[data-masar-theme=dark] :is(.bg-white,.bg-white\/85,.bg-white\/90,.bg-primary-mist){background-color:var(--surface)}
+[data-masar-theme=dark] :is(.bg-primary-soft,.bg-accent-soft){background-color:var(--primary-soft)}
+[data-masar-theme=dark] :is(.text-ink-main,.text-primary-deep,.text-accent-deep){color:var(--ink)}
+[data-masar-theme=dark] :is(.text-ink-muted,.text-ink-soft),[data-masar-theme=dark] .masar-section .text-ink-muted{color:var(--muted)}
+[data-masar-theme=dark] :is(.btn-primary,.bg-primary){color:#14233d;background:#b9d0ff}
+[data-masar-theme=dark] .m5-status.m5-error{background:#632f2f;color:#fff2ee}
+[data-masar-theme=dark] .bg-canvas{background-color:var(--canvas)}
+[data-masar-theme=dark] .card{background-color:var(--surface);color:var(--ink)}
+[data-masar-theme=dark] .m5-lab .btn-ghost{background:var(--surface);border-color:var(--border);color:var(--ink)}
+[data-masar-theme=dark] .m5-lab .btn-ghost:hover,[data-masar-theme=dark] .m5-lab .btn-ghost[aria-pressed=true]{background:var(--primary-soft);color:var(--ink)}
+
+/* ============================================================
+   Masar Campus — UX refinement layer (v6-ux)
+   Loaded after portal.css (see scripts/build.py), so these rules
+   intentionally override the compiled Tailwind layer above.
+   Goals: Arabic readability, AA contrast, visible focus,
+   44px touch targets, calmer surfaces, a dark theme that is
+   actually dark everywhere, and respect for reduced motion.
+   No layout structure, routes, data or copy are changed here.
+   ============================================================ */
+
+/* --- 1. Tokens & typography ---------------------------------- */
+:root{
+  --primary:#1a4fd6;            /* deeper than #1f5eff: 5.8:1 on --primary-soft */
+  --muted:#556789;              /* was #7a88a3 (3.6:1) -> 5.2:1 on white */
+  --border:#d3deef;             /* was #e4eaf5: cards blended into the canvas */
+  --line-soft:#e6edf8;
+  --gradient-hero:linear-gradient(135deg,#0e2e7a 0%,#1a4fd6 55%,#0e7c86 145%);
+  --ux-hover:#eef3ff;
+  --ux-focus:#1a4fd6;
+  --ux-shadow:0 1px 2px rgb(15 27 51/.05),0 12px 32px -20px rgb(15 27 51/.28);
+  --ux-shadow-lift:0 2px 4px rgb(15 27 51/.06),0 22px 44px -20px rgb(26 79 214/.35);
+}
+html{scroll-padding-top:5.5rem} /* anchored content clears the sticky header */
+body{line-height:1.75;text-rendering:optimizeLegibility}
+html[lang=en] body{line-height:1.65}
+h1,h2,h3,h4,h5{line-height:1.38} /* Arabic ascenders/diacritics need air */
+.fs-hero{line-height:1.32}
+.fs-display{line-height:1.38}
+.fs-heading{line-height:1.45}
+.fs-subheading{line-height:1.55}
+.fs-small{line-height:1.65}
+::selection{background:#bfd4ff;color:var(--ink)}
+::-webkit-scrollbar-thumb{background:#b9c8e2}
+::-webkit-scrollbar-thumb:hover{background:#9db2d4}
+#masar-main{scroll-margin-top:5.5rem}
+.masar-account-box{scroll-margin-top:1.5rem}
+
+/* --- 2. Utility classes the markup already uses but the
+        compiled sheet never defined (they silently inherited) - */
+.text-primary{color:var(--primary)}
+.bg-primary{background-color:var(--primary)}
+.border-primary{border-color:var(--primary)}
+.hover\:text-primary:hover{color:var(--primary)}
+.underline{text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:.08em}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.text-ink-muted{color:var(--muted)}
+.text-ink-faint{color:#6d7ea0}
+.bg-warn-main{background-color:#b45309}   /* white badge text: ~5:1, was ~2.2:1 */
+.bg-accent-main{background-color:#0b7f76} /* white text on teal: ~4.6:1 */
+.border-line-main{border-color:var(--border)}
+
+/* --- 3. Surfaces, header, sidebar, navigation ---------------- */
+.bg-canvas-main{background-color:var(--canvas);
+  background-image:radial-gradient(60rem 30rem at 85% -10%,rgb(26 79 214/.07),transparent 60%),
+                   radial-gradient(50rem 26rem at 0% 0%,rgb(18 179 168/.06),transparent 55%)}
+.card{border-color:var(--border);box-shadow:var(--ux-shadow);
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease}
+@media(hover:hover) and (pointer:fine){
+  .card-hover:hover{transform:translateY(-3px);box-shadow:var(--ux-shadow-lift);border-color:#b9cdf2}
+}
+header:has(>.masar-portal-header){
+  background:color-mix(in srgb,var(--surface) 88%,transparent);
+  border-bottom:1px solid var(--border);
+  box-shadow:0 6px 24px -18px rgb(15 27 51/.35)}
+.masar-portal-header{min-block-size:4.25rem}
+.masar-slim-nav{background:var(--surface);border-inline-end:1px solid var(--border);
+  box-shadow:12px 0 32px -28px rgb(15 27 51/.4)}
+[dir=rtl] .masar-slim-nav{box-shadow:-12px 0 32px -28px rgb(15 27 51/.4)}
+.nav-item{position:relative;min-block-size:3rem;color:var(--ink-soft);line-height:1.5}
+.nav-item svg{flex:0 0 auto}
+.nav-item:hover{background:var(--ux-hover);color:var(--primary)}
+.nav-item[data-active=true]{background:var(--primary-soft);color:var(--primary-deep);
+  box-shadow:inset 0 0 0 1px #c3d4f5;font-weight:700}
+.nav-item[data-active=true]::before{content:"";position:absolute;inset-inline-start:-.55rem;
+  inset-block:.65rem;inline-size:.28rem;border-radius:999px;background:var(--primary)}
+.masar-demo-badge{border:1px solid #c3d4f5;font-weight:700}
+
+/* --- 4. Buttons, links, focus, touch targets ----------------- */
+.btn-primary,.btn-ghost{min-block-size:2.75rem;line-height:1.5;text-align:center}
+.btn-primary:active{transform:translateY(0) scale(.99)}
+.btn-ghost{background:var(--surface);color:var(--ink-soft);border-color:#c3d0e8}
+.btn-ghost:hover{background:var(--ux-hover);color:var(--primary);border-color:#a9c0ea}
+.btn-ghost:active{transform:scale(.99)}
+:is(button,a,input,select,textarea,summary,[tabindex]):focus-visible{
+  outline:3px solid color-mix(in srgb,var(--ux-focus) 65%,transparent);
+  outline-offset:2px;border-radius:.5rem}
+.masar-route-focus:focus-visible{outline:none} /* route container, not a control */
+:is(button,a)[aria-disabled=true]{opacity:.55;cursor:not-allowed}
+button:disabled{cursor:not-allowed}
+.masar-item-link{color:var(--primary);border-radius:.4rem}
+.masar-item-link:hover{text-decoration:underline;text-underline-offset:.22em}
+.masar-skip-link{position:fixed;inset-block-start:.75rem;inset-inline-start:.75rem;z-index:100;
+  transform:translateY(-320%);background:#0e2e7a;color:#fff;font:inherit;font-weight:700;
+  padding:.65rem 1rem;border-radius:.75rem;box-shadow:var(--ux-shadow-lift);cursor:pointer;
+  transition:transform .2s ease}
+.masar-skip-link:focus{transform:none}
+
+/* --- 5. Forms, search, filters, tabs, pills ------------------ */
+.masar-input,.m5-field :is(input,select,textarea){
+  border-color:#8298bd;border-radius:.75rem;line-height:1.6}
+.masar-input:focus,.m5-field :is(input,select,textarea):focus{
+  border-color:var(--primary);outline:none;
+  box-shadow:0 0 0 3px rgb(26 79 214/.18)}
+::placeholder{color:#5f708f;opacity:1}
+.masar-course-search{border-color:#b7c6e0;transition:border-color .2s ease,box-shadow .2s ease}
+.masar-course-search:focus-within{border-color:var(--primary);
+  box-shadow:0 0 0 3px rgb(26 79 214/.18)}
+.masar-course-search input:focus-visible{outline:none}
+input[type=checkbox],input[type=radio]{accent-color:var(--primary);inline-size:1.15rem;block-size:1.15rem}
+.masar-filter,.masar-course-tab{min-block-size:2.75rem;padding-inline:1rem;line-height:1.5}
+.masar-filter[aria-pressed=true]{color:var(--primary-deep);font-weight:700}
+.masar-filter[aria-pressed=false]{background:var(--surface);color:var(--ink-soft);border-color:var(--border)}
+.masar-filter[aria-pressed=false]:hover{border-color:#a9c0ea;color:var(--primary)}
+.pill{line-height:1.55;padding-block:.28rem}
+.masar-disclosure>summary{border-radius:.6rem}
+.masar-disclosure>summary:hover{color:var(--primary)}
+.m5-nav a:hover{border-color:#a9c0ea;background:var(--ux-hover)}
+.m5-list>li{background:var(--surface);transition:border-color .2s ease}
+.m5-list>li:hover{border-color:#b9cdf2}
+
+/* --- 6. Tables, empty/boot states, dialogs ------------------- */
+.table-shell th{color:var(--muted);font-weight:700;padding:.8rem .75rem;
+  border-bottom:1px solid var(--border)}
+.table-shell td{padding:.9rem .75rem;font-variant-numeric:tabular-nums}
+.table-shell tbody tr{transition:background-color .15s ease}
+.table-shell tbody tr:hover{background:var(--ux-hover)}
+.masar-grade-table{scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.masar-empty{border-color:#b7c6e0;padding:1.5rem;line-height:1.7}
+.masar-boot{margin-block-start:16vh;text-align:center;padding:2rem 1.5rem;line-height:1.8}
+.masar-boot::before{content:"";display:block;inline-size:2.1rem;block-size:2.1rem;
+  margin:0 auto 1rem;border-radius:50%;border:3px solid var(--primary-soft);
+  border-top-color:var(--primary);animation:masar-spin .8s linear infinite}
+.masar-boot[role=alert]::before{display:none}
+@keyframes masar-spin{to{transform:rotate(360deg)}}
+.masar-dialog{background:var(--surface);border:1px solid var(--border)}
+.masar-dialog::backdrop{background:rgb(10 20 40/.55)}
+
+/* Sign-in hero: small white text was too faint on the gradient */
+.masar-signin-hero .text-white\/60{color:rgb(255 255 255/.8)}
+.masar-signin-hero .text-white\/70{color:rgb(255 255 255/.88)}
+
+/* --- 7. Mobile ------------------------------------------------ */
+@media(max-width:639px){
+  .masar-route-focus{padding-block:1rem 1.75rem}
+  .masar-portal-header{gap:.5rem;min-block-size:3.75rem}
+  .card{border-radius:1.1rem}
+  .masar-action-row>:is(button,a){flex:1 1 min(100%,9.5rem)}
+  .m5-nav a{flex:1 1 calc(50% - .4rem);justify-content:center;text-align:center}
+  .table-shell td{padding:.75rem .5rem}
+  .masar-boot{margin-block-start:10vh}
+}
+@media(max-width:520px){
+  /* large reading sizes (112%/125%) must not squeeze the header */
+  .masar-portal-header{flex-wrap:wrap}
+}
+
+/* --- 8. Dark theme: surfaces that stayed light ---------------- */
+html[data-masar-theme=dark]{--ux-hover:#22365a;--ux-focus:#a8c5ff}
+[data-masar-theme=dark] .bg-canvas-main{background-color:var(--canvas);
+  background-image:radial-gradient(60rem 30rem at 85% -10%,rgb(120 165 255/.10),transparent 60%),
+                   radial-gradient(50rem 26rem at 0% 0%,rgb(140 224 209/.07),transparent 55%)}
+[data-masar-theme=dark] ::selection{background:#2c4a7d;color:#fff}
+[data-masar-theme=dark] ::-webkit-scrollbar-thumb{background:#3d5480}
+[data-masar-theme=dark] .text-ink-faint{color:#a9badd}
+[data-masar-theme=dark] .btn-ghost{background:var(--surface);border-color:var(--border);color:var(--ink)}
+[data-masar-theme=dark] .btn-ghost:hover{background:var(--primary-soft);color:var(--ink);border-color:#6f8abd}
+[data-masar-theme=dark] .nav-item[data-active=true]{box-shadow:inset 0 0 0 1px #4a669c}
+[data-masar-theme=dark] .masar-demo-badge{border-color:#4a669c}
+[data-masar-theme=dark] :is(.masar-input,.masar-file-native){background:var(--surface);color:var(--ink);border-color:var(--border)}
+[data-masar-theme=dark] .masar-file-button{background:var(--primary-soft);color:var(--ink)}
+[data-masar-theme=dark] .masar-course-search{border-color:var(--border)}
+[data-masar-theme=dark] ::placeholder{color:#9db1d4}
+[data-masar-theme=dark] .bg-warn-soft{background-color:#45351c}
+[data-masar-theme=dark] .text-warn-main{color:#fbbf24}
+[data-masar-theme=dark] .m5-nav a:hover{border-color:#6f8abd}
+[data-masar-theme=dark] .m5-list>li:hover{border-color:#6f8abd}
+[data-masar-theme=dark] .masar-empty{border-color:#4a669c}
+[data-masar-theme=dark] header:has(>.masar-portal-header){box-shadow:0 6px 24px -18px rgb(0 0 0/.8)}
+
+/* --- 9. Motion, forced colours, print ------------------------- */
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important}
+  .card-hover:hover,.btn-primary:hover,.btn-ghost:active{transform:none}
+  .masar-boot::before{animation:none}
+}
+@media(forced-colors:active){
+  :is(button,a,input,select,textarea,summary,[tabindex]):focus-visible{outline:3px solid Highlight}
+  .card,.btn-ghost,.nav-item,.masar-input{border:1px solid ButtonText}
+  .nav-item[data-active=true]{outline:2px solid Highlight}
+}
+@media print{
+  aside,header,.masar-skip-link{display:none!important}
+  body,.bg-canvas-main{background:#fff!important}
+  .card{box-shadow:none;break-inside:avoid}
+  .lg\:ps-\[268px\]{padding-inline-start:0!important}
+}
+
+/* --- 10. Official accounts / LMS phase 1 ----------------------- */
+/* Sidebar account actions (admin panel, change password) */
+aside .btn-primary,aside .btn-ghost{text-decoration:none;min-height:44px}
+aside a.btn-primary{box-shadow:0 12px 26px -14px rgb(26 79 214/.8)}
+/* Role badge in the lab when the role comes from the account */
+.m5-lab .pill.m5-tag{font-weight:700;padding:.35rem .9rem}
+/* Clearer dashboard hierarchy for a Moodle-like landing */
+.card h2,.card h3{letter-spacing:0}
+.nav-item{min-height:46px}
+.nav-item[data-active=true]{font-weight:700}
+@media(max-width:640px){
+  .masar-portal-header{gap:.5rem}
+  .masar-demo-badge{display:none}
+}

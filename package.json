@@ -1,0 +1,28 @@
+{
+ "name": "masar-campus",
+ "version": "19.0.0",
+ "private": true,
+ "type": "module",
+ "scripts": {
+  "build": "node scripts/build-vercel.mjs",
+  "build:portal": "python3 scripts/build.py",
+  "start": "node server.mjs",
+  "test": "node --test tests/unit.mjs tests/server.mjs tests/auth.mjs tests/lms.mjs tests/files.mjs tests/quizzes.mjs tests/sections.mjs tests/notifications.mjs tests/reports.mjs tests/qbank.mjs tests/deploy.mjs tests/import.mjs tests/roles.mjs tests/attendance.mjs tests/vercel.mjs",
+  "test:browser": "node tests/browser.mjs",
+  "audit": "node tests/audit.mjs",
+  "verify": "npm run build && npm test",
+  "create-admin": "node scripts/create-admin.mjs",
+  "db:migrate": "node scripts/migrate.mjs"
+ },
+ "devDependencies": {
+  "@playwright/test": "1.58.2",
+  "axe-core": "4.11.1"
+ },
+ "engines": {
+  "node": ">=22"
+ },
+ "dependencies": {
+  "@neondatabase/serverless": "1.2.2",
+  "@vercel/blob": "3.0.0"
+ }
+}
